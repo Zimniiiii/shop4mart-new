@@ -1,0 +1,179 @@
+/* INTRO SCREEN */
+
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  width: 100%;
+  min-height: 100vh;
+  background: #050505;
+  color: #fff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+}
+
+/* MANGA HALFTONE BACKGROUND */
+
+.intro-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    #555 1px,
+    transparent 1px
+  );
+  background-size: 5px 5px;
+  opacity: 0.18;
+  z-index: -1;
+}
+
+/* TOP TEXT */
+
+.intro-top {
+  position: absolute;
+  top: 30px;
+  left: 5%;
+  right: 5%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+/* MANGA PANELS */
+
+.intro-panels {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: 8px;
+  padding: 0 5%;
+  transform: skew(-5deg);
+  opacity: 0.65;
+}
+
+.intro-panel {
+  position: relative;
+  flex: 1;
+  border: 2px solid #777;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.panel-one {
+  background:
+    repeating-linear-gradient(
+      135deg,
+      #181818,
+      #181818 3px,
+      #050505 3px,
+      #050505 7px
+    );
+}
+
+.panel-two {
+  background:
+    radial-gradient(
+      circle,
+      #777 1px,
+      transparent 1.5px
+    );
+  background-size: 7px 7px;
+  background-color: #151515;
+}
+
+.panel-three {
+  background:
+    repeating-linear-gradient(
+      45deg,
+      #222,
+      #222 2px,
+      #080808 2px,
+      #080808 6px
+    );
+}
+
+.intro-panel span {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  font-size: 12px;
+  color: #aaa;
+}
+
+.intro-panel b {
+  font-size: clamp(25px, 5vw, 65px);
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.12);
+  writing-mode: vertical-rl;
+  letter-spacing: 5px;
+}
+
+/* MAIN LOGO */
+
+.intro-title {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(45px, 9vw, 115px);
+  font-weight: 1000;
+  letter-spacing: -5px;
+  text-align: center;
+  text-shadow: 5px 5px 0 #555;
+}
+
+.intro-title span {
+  font-size: 20px;
+  vertical-align: top;
+  letter-spacing: 0;
+}
+
+/* TAGLINE */
+
+.intro-tagline {
+  position: relative;
+  z-index: 2;
+  margin-top: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* BOTTOM TEXT */
+
+.intro-bottom {
+  position: absolute;
+  bottom: 30px;
+  left: 5%;
+  right: 5%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #aaa;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .intro-panels {
+    padding: 0 3%;
+    gap: 4px;
+  }
+
+  .intro-title {
+    letter-spacing: -2px;
+  }
+
+  .intro-top,
+  .intro-bottom {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+}

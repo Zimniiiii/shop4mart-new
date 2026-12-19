@@ -1,0 +1,370 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap');
+
+.manga-hero {
+    position: relative;
+    width: 100%;
+    min-height: 690px;
+    height: min(760px, 88vh);
+    overflow: hidden;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    background: #050505;
+    border-bottom: 1px solid #292929;
+}
+
+/* BACKGROUND ART */
+
+.hero-background {
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,.96) 0%,
+            rgba(0,0,0,.82) 35%,
+            rgba(0,0,0,.25) 75%,
+            rgba(0,0,0,.45) 100%
+        ),
+        url("/manga-hero.png");
+
+    background-size: cover;
+    background-position: center 42%;
+    filter: grayscale(1);
+    transform: scale(1.02);
+    animation: heroImageReveal 1.4s ease both;
+}
+
+.hero-grain {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    opacity: .17;
+
+    background-image:
+        radial-gradient(#fff .6px, transparent .7px);
+
+    background-size: 4px 4px;
+}
+
+/* TOP INFORMATION */
+
+.hero-topline {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 17px 5%;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,.18);
+    color: #ccc;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* MAIN CONTENT */
+
+.manga-hero-content {
+    position: relative;
+    width: 100%;
+    max-width: 1050px;
+    padding: 60px 6%;
+    z-index: 2;
+    animation: heroContentReveal 1s ease both;
+}
+
+.hero-japanese {
+    font-family: "Zen Kaku Gothic New", sans-serif;
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: 7px;
+    color: #aaa;
+    margin: 0 0 22px;
+}
+
+.hero-eyebrow {
+    color: #aaa;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+/* ANIMATED TITLE */
+
+.hero-title-wrap {
+    position: relative;
+    width: fit-content;
+}
+
+.hero-main-title {
+    margin: 0;
+    font-family: "Orbitron", sans-serif;
+    font-size: clamp(65px, 10.5vw, 145px);
+    font-weight: 900;
+    letter-spacing: -9px;
+    line-height: .95;
+    color: #fff;
+
+    text-shadow:
+        3px 3px 0 rgba(255,255,255,.12),
+        -2px 0 rgba(255,255,255,.08);
+
+    animation: titleGlitch 5s infinite;
+}
+
+.hero-main-title span {
+    color: #888;
+}
+
+.hero-title-mark {
+    position: absolute;
+    top: 0;
+    right: -25px;
+    font-size: 18px;
+    color: white;
+}
+
+/* ANIMATED SUBTITLE */
+
+.hero-subtitle-row {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    margin-top: 36px;
+}
+
+.hero-side-line {
+    width: 3px;
+    height: 48px;
+    background: white;
+}
+
+.hero-changing-text {
+    font-family: "Orbitron", sans-serif;
+    font-size: clamp(13px, 1.7vw, 19px);
+    font-weight: 800;
+    letter-spacing: 3px;
+    animation: phraseReveal .5s ease both;
+}
+
+.hero-description {
+    margin-top: 25px;
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.9;
+    letter-spacing: .5px;
+}
+
+/* BUTTON */
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+.hero-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 25px;
+    padding: 17px 22px;
+    background: white;
+    color: black;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    transition: .3s ease;
+}
+
+.hero-button:hover {
+    background: #aaa;
+    transform: translateY(-4px);
+}
+
+.hero-edition {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #999;
+    font-weight: 800;
+}
+
+/* VERTICAL DETAIL */
+
+.hero-vertical-text {
+    position: absolute;
+    right: 4%;
+    top: 50%;
+    transform: translateY(-50%);
+    writing-mode: vertical-rl;
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: rgba(255,255,255,.55);
+}
+
+/* BOTTOM BAR */
+
+.hero-bottomline {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 17px 5%;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    border-top: 1px solid rgba(255,255,255,.2);
+    background: rgba(0,0,0,.3);
+    color: #bbb;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* ANIMATIONS */
+
+@keyframes titleGlitch {
+    0%, 90%, 100% {
+        transform: translateX(0);
+        text-shadow: 3px 3px 0 rgba(255,255,255,.12);
+    }
+
+    92% {
+        transform: translateX(2px);
+        text-shadow: -3px 0 #777, 3px 0 #fff;
+    }
+
+    94% {
+        transform: translateX(-2px);
+    }
+
+    96% {
+        transform: translateX(0);
+    }
+}
+
+@keyframes phraseReveal {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes heroImageReveal {
+    from {
+        transform: scale(1.1);
+        opacity: .5;
+    }
+
+    to {
+        transform: scale(1.02);
+        opacity: 1;
+    }
+}
+
+@keyframes heroContentReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+    .manga-hero {
+        height: 690px;
+        min-height: 650px;
+    }
+
+    .hero-background {
+        background-position: 62% center;
+        background-image:
+            linear-gradient(
+                90deg,
+                rgba(0,0,0,.9),
+                rgba(0,0,0,.52)
+            ),
+            url("/manga-hero.png");
+    }
+
+    .hero-topline {
+        padding: 14px 5%;
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .hero-topline span:last-child {
+        display: none;
+    }
+
+    .manga-hero-content {
+        padding: 40px 6%;
+    }
+
+    .hero-japanese {
+        font-size: 13px;
+        letter-spacing: 4px;
+    }
+
+    .hero-main-title {
+        font-size: clamp(48px, 12vw, 76px);
+        letter-spacing: -5px;
+    }
+
+    .hero-changing-text {
+        font-size: 12px;
+        letter-spacing: 1.5px;
+    }
+
+    .hero-description {
+        font-size: 12px;
+    }
+
+    .hero-vertical-text {
+        display: none;
+    }
+
+    .hero-bottomline {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .hero-bottomline span:nth-child(2) {
+        display: none;
+    }
+
+    .hero-actions {
+        gap: 17px;
+    }
+
+    .hero-edition {
+        font-size: 7px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-main-title,
+    .hero-background,
+    .manga-hero-content,
+    .hero-changing-text {
+        animation: none;
+    }
+}

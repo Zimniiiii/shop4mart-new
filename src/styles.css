@@ -1,0 +1,1937 @@
+/* =====================================================
+   SHOP4MART® — MAIN STYLESHEET
+   Japanese Streetwear × Manga Editorial × Y2K
+===================================================== */
+
+/* -------------------- GLOBAL -------------------- */
+
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #f2f2f2;
+  background: #080808;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  --bg: #080808;
+  --bg-soft: #101010;
+  --bg-card: #141414;
+  --white: #f5f5f5;
+  --muted: #999;
+  --line: #292929;
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-color: #555 #080808;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: white;
+  color: black;
+}
+
+
+/* -------------------- ANNOUNCEMENT BAR -------------------- */
+
+.ticker {
+  height: 34px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  white-space: nowrap;
+  background: #f2f2f2;
+  color: #080808;
+  border-bottom: 1px solid #333;
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: announcementScroll 28s linear infinite;
+}
+
+.ticker-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.ticker-group span {
+  padding: 0 45px;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.8px;
+}
+
+.ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes announcementScroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+
+/* -------------------- HEADER / NAVIGATION -------------------- */
+
+.header {
+  height: 82px;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  background: rgba(8, 8, 8, 0.96);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: -2px;
+  text-transform: lowercase;
+  white-space: nowrap;
+  transition: opacity 0.3s ease;
+}
+
+.logo:hover {
+  opacity: 0.7;
+}
+
+.logo span {
+  font-family: var(--font-body);
+  font-size: 11px;
+  vertical-align: top;
+  margin-left: 2px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(17px, 2.3vw, 34px);
+}
+
+.nav a {
+  position: relative;
+  padding: 10px 0;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  color: #aaa;
+
+  transition: color 0.3s ease;
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: white;
+  transition: width 0.3s ease;
+}
+
+.nav a:hover,
+.nav a.active {
+  color: white;
+}
+
+.nav a:hover::after,
+.nav a.active::after {
+  width: 100%;
+}
+
+.nav-new {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 3px 4px;
+  background: white;
+  color: black;
+  font-size: 7px;
+  font-weight: 900;
+  vertical-align: top;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+/* Search */
+
+.search {
+  width: 190px;
+  height: 39px;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 0 12px;
+  border: 1px solid #383838;
+  border-radius: 2px;
+
+  color: #999;
+  transition: border-color 0.3s ease;
+}
+
+.search:focus-within {
+  border-color: white;
+}
+
+.search input {
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  font-size: 10px;
+}
+
+.search-shortcut {
+  color: #666;
+  font-size: 16px;
+}
+
+/* Shopping bag */
+
+.bag-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  transition: opacity 0.3s ease;
+}
+
+.bag-link:hover {
+  opacity: 0.6;
+}
+
+.bag-link span {
+  position: absolute;
+  top: -9px;
+  right: -10px;
+
+  width: 16px;
+  height: 16px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+  background: white;
+  color: black;
+
+  font-size: 9px;
+  font-weight: 900;
+}
+
+/* Explore button */
+
+.header-shop-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 12px 14px;
+  background: white;
+  color: black;
+
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1px;
+
+  transition: background 0.3s ease;
+}
+
+.header-shop-link:hover {
+  background: #aaa;
+}
+
+.mobile-toggle,
+.icon-btn {
+  display: none;
+  background: transparent;
+  color: white;
+  border: none;
+}
+
+
+/* -------------------- SHARED TYPOGRAPHY -------------------- */
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  color: var(--muted);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.section {
+  padding: 85px 4%;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 35px;
+}
+
+.section-heading h2,
+.campaign h2,
+.newsletter h2 {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 6vw, 82px);
+  line-height: 0.9;
+  letter-spacing: -1px;
+  margin: 8px 0;
+  font-weight: 900;
+}
+
+.section-heading em,
+.campaign em,
+.newsletter em {
+  font-style: normal;
+  color: #777;
+}
+
+.section-index {
+  color: #777;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+
+/* -------------------- GENERAL BUTTONS -------------------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+
+  padding: 15px 20px;
+  border: 1px solid #777;
+
+  background: transparent;
+  color: white;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.button-light {
+  background: #f4f4f4;
+  color: #080808;
+  border-color: #f4f4f4;
+}
+
+.button:hover {
+  background: white;
+  color: black;
+  border-color: white;
+  transform: translateY(-2px);
+}
+
+
+/* -------------------- CATEGORY SECTION -------------------- */
+
+.categories {
+  padding: 85px 4%;
+  background: #080808;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.category-tile {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  width: 100%;
+  height: 360px;
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  padding: 22px;
+
+  background-color: #111;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+
+  border: 1px solid #333;
+
+  filter: grayscale(100%);
+  transition:
+    transform 0.45s ease,
+    border-color 0.3s ease,
+    filter 0.3s ease;
+}
+
+/* Manga artwork */
+
+.category-grid .category-tile:nth-child(1) {
+  background-image: url("/category-men.png") !important;
+}
+
+.category-grid .category-tile:nth-child(2) {
+  background-image: url("/category-women.png") !important;
+}
+
+.category-grid .category-tile:nth-child(3) {
+  background-image: url("/category-trending.png") !important;
+}
+
+/* Dark cinematic overlay */
+
+.category-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.95),
+    rgba(0, 0, 0, 0.15) 75%
+  );
+}
+
+/* Corner arrow */
+
+.category-tile::after {
+  content: "↗";
+
+  position: absolute;
+  top: 18px;
+  right: 20px;
+
+  width: 34px;
+  height: 34px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid white;
+  color: white;
+  font-size: 18px;
+
+  transition: all 0.3s ease;
+}
+
+.category-tile:hover {
+  transform: translateY(-7px);
+  border-color: white;
+  filter: grayscale(65%);
+}
+
+.category-tile:hover::after {
+  background: white;
+  color: black;
+  transform: rotate(45deg);
+}
+
+.category-kicker {
+  position: relative;
+  z-index: 1;
+
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+.category-tile div {
+  position: relative;
+  z-index: 1;
+}
+
+.category-tile h3 {
+  margin: 0 0 12px;
+
+  font-family: var(--font-display);
+  font-size: clamp(42px, 5vw, 66px);
+  font-weight: 900;
+  letter-spacing: -1px;
+  line-height: 0.95;
+  text-transform: uppercase;
+
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.8);
+
+  -webkit-box-reflect: none !important;
+}
+
+.category-tile h3::after {
+  content: none !important;
+  display: none !important;
+}
+
+.category-tile div span {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+
+/* -------------------- SHOP BY BRAND -------------------- */
+
+.brand-marquee {
+  width: 100%;
+  padding: 35px 0 40px;
+
+  background: #050505;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+
+  overflow: hidden;
+}
+
+.brand-marquee-heading {
+  display: flex;
+  justify-content: space-between;
+
+  padding: 0 4%;
+  margin-bottom: 25px;
+
+  color: #888;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.brand-marquee-window {
+  width: 100%;
+  overflow: hidden;
+}
+
+.brand-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: brandScroll 32s linear infinite;
+}
+
+.brand-marquee-window:hover .brand-marquee-track {
+  animation-play-state: paused;
+}
+
+.brand-marquee-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.brand-marquee-item {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+
+  padding: 0 35px;
+
+  color: #f5f5f5;
+  white-space: nowrap;
+
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3.5vw, 48px);
+  font-weight: 900;
+  letter-spacing: -1px;
+
+  transition: color 0.3s ease;
+}
+
+.brand-marquee-item:hover {
+  color: #888;
+}
+
+.brand-marquee-item span {
+  color: #777;
+  font-size: 17px;
+}
+
+@keyframes brandScroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+
+/* -------------------- TRENDING PRODUCTS -------------------- */
+
+.trending-section {
+  padding-top: 85px;
+  padding-bottom: 85px;
+  overflow: hidden;
+}
+
+.trending-section .section-heading {
+  margin-bottom: 35px;
+}
+
+.trending-section .section-heading h2 {
+  font-size: clamp(48px, 6vw, 82px);
+  letter-spacing: -2px;
+}
+
+.trending-section .section-heading em {
+  color: #777;
+}
+
+/* Carousel controls */
+
+.slider-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.slider-controls button,
+.round-arrow {
+  width: 43px;
+  height: 43px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid #555;
+  border-radius: 50%;
+
+  background: transparent;
+  color: white;
+
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.slider-controls button:hover,
+.round-arrow:hover {
+  background: white;
+  color: black;
+  border-color: white;
+  transform: translateY(-3px);
+}
+
+/* Carousel */
+
+.trending-viewport {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+
+  cursor: grab;
+}
+
+.trending-viewport:active {
+  cursor: grabbing;
+}
+
+.trending-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.trending-track {
+  display: flex;
+  gap: 24px;
+  width: max-content;
+  padding: 10px 2px 30px;
+}
+
+.trending-card {
+  flex: 0 0 310px;
+  width: 310px;
+  position: relative;
+}
+
+.trending-card .product-card {
+  width: 100%;
+  background: #0c0c0c;
+}
+
+/* Sneaker image */
+
+.trending-card .product-image {
+  height: 340px;
+  background: #111;
+  border: 1px solid #292929;
+  overflow: hidden;
+}
+
+.trending-card .product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  transition:
+    transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.5s ease;
+}
+
+.trending-card:hover .product-image img {
+  transform: scale(1.08);
+  filter: grayscale(0);
+}
+
+/* Product information */
+
+.trending-card .product-info {
+  padding: 17px 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.trending-card .product-info h3 {
+  font-size: 14px;
+  letter-spacing: 0.3px;
+}
+
+.trending-card .product-info p {
+  color: #888;
+  font-size: 12px;
+}
+
+
+/* -------------------- PRODUCT CARDS -------------------- */
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.product-card {
+  min-width: 0;
+  background: #0c0c0c;
+  transition: transform 0.35s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+}
+
+.product-image {
+  height: 260px;
+  display: block;
+  position: relative;
+  overflow: hidden;
+
+  background: #151515;
+  border: 1px solid #292929;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  filter: grayscale(1);
+
+  transition:
+    transform 0.5s ease,
+    filter 0.5s ease;
+}
+
+.product-card:hover .product-image img {
+  transform: scale(1.06);
+  filter: grayscale(0.35);
+}
+
+.product-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+
+  padding: 6px 8px;
+
+  background: #eee;
+  color: #080808;
+
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.product-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+
+  padding: 14px 2px;
+}
+
+.product-info h3 {
+  font-size: 13px;
+  margin: 0 0 5px;
+}
+
+.product-info p {
+  font-size: 11px;
+  color: #aaa;
+  margin: 0;
+}
+
+
+/* -------------------- QUALITY CAMPAIGN -------------------- */
+
+.campaign {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  min-height: 380px;
+
+  background: #080808;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.campaign-art {
+  position: relative;
+  min-height: 380px;
+  padding: 30px;
+  display: flex;
+  align-items: end;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.5),
+      transparent 65%
+    ),
+    url("/quality-manga.png");
+
+  background-position: center;
+  background-size: cover;
+}
+
+.campaign-art span {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 5vw, 65px);
+  font-weight: 900;
+  line-height: 0.9;
+  text-shadow: 0 2px 15px #000;
+}
+
+.campaign-copy {
+  padding: 55px 9%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+
+  background: #0b0b0b;
+}
+
+.campaign-copy h2 {
+  font-size: clamp(48px, 6vw, 76px);
+}
+
+.campaign-copy > p:not(.eyebrow) {
+  max-width: 430px;
+  color: #aaa;
+  line-height: 1.8;
+}
+
+
+/* -------------------- NEWSLETTER -------------------- */
+
+.newsletter {
+  padding: 85px 20px;
+  text-align: center;
+
+  background: radial-gradient(
+    ellipse at center,
+    #171717 0%,
+    #080808 65%
+  );
+
+  border-top: 1px solid var(--line);
+}
+
+.newsletter h2 {
+  font-size: clamp(48px, 6vw, 76px);
+}
+
+.newsletter > p:not(.eyebrow) {
+  color: #aaa;
+  line-height: 1.7;
+}
+
+.newsletter form {
+  display: flex;
+  max-width: 470px;
+  margin: 28px auto 0;
+
+  border: 1px solid #555;
+}
+
+.newsletter input {
+  flex: 1;
+  min-width: 0;
+
+  padding: 15px;
+
+  background: transparent;
+  border: 0;
+  outline: 0;
+
+  color: white;
+  font-size: 12px;
+}
+
+.newsletter input::placeholder {
+  color: #777;
+}
+
+.newsletter button {
+  padding: 0 22px;
+
+  background: #eee;
+  color: #080808;
+  border: 0;
+
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+
+  transition: background 0.3s ease;
+}
+
+.newsletter button:hover {
+  background: #aaa;
+}
+
+
+/* -------------------- FOOTER -------------------- */
+
+.footer {
+  padding: 40px 4% 20px;
+  background: #050505;
+  border-top: 1px solid var(--line);
+}
+
+.footer-top,
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-top p,
+.footer-bottom {
+  color: #888;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 25px;
+  font-size: 11px;
+}
+
+.footer-links a {
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #888;
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--line);
+  margin-top: 30px;
+  padding-top: 18px;
+}
+
+
+/* -------------------- SHOP PAGE -------------------- */
+
+.inner-page {
+  min-height: 65vh;
+  padding: 70px 5%;
+}
+
+.inner-page h1 {
+  margin: 28px 0;
+
+  font-family: var(--font-display);
+  font-size: clamp(60px, 9vw, 110px);
+  line-height: 0.85;
+  letter-spacing: -2px;
+}
+
+
+/* -------------------- PRODUCT DETAILS -------------------- */
+
+.product-detail {
+  min-height: 70vh;
+  padding: 65px 7%;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7%;
+}
+
+.product-detail > img {
+  width: 100%;
+  max-height: 600px;
+  object-fit: cover;
+  background: #111;
+  filter: grayscale(1);
+}
+
+.product-detail h1 {
+  margin: 15px 0;
+
+  font-family: var(--font-display);
+  font-size: clamp(50px, 6vw, 80px);
+  font-weight: 900;
+  line-height: 0.9;
+}
+
+.product-detail h2 {
+  font-size: 22px;
+}
+
+.product-detail p {
+  color: #aaa;
+  line-height: 1.7;
+}
+
+.product-detail h4 {
+  margin: 30px 0 12px;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.choice-row button {
+  padding: 12px 17px;
+
+  background: #111;
+  border: 1px solid #444;
+  color: white;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.choice-row button:hover {
+  border-color: white;
+}
+
+.choice-row button.selected {
+  background: #eee;
+  color: #080808;
+  border-color: #eee;
+}
+
+.product-detail .button {
+  margin-top: 30px;
+}
+
+
+/* -------------------- SHOPPING BAG -------------------- */
+
+.bag-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.bag-row img {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  background: #111;
+  filter: grayscale(1);
+}
+
+.bag-row p {
+  color: #aaa;
+  font-size: 12px;
+}
+
+.bag-row button {
+  display: grid;
+  place-items: center;
+
+  padding: 7px;
+
+  background: none;
+  border: 1px solid #444;
+  color: white;
+
+  cursor: pointer;
+}
+
+.bag-row button:hover {
+  background: white;
+  color: black;
+}
+
+.bag-row svg {
+  width: 15px;
+}
+
+.bag-row .button {
+  margin-left: auto;
+}
+
+
+/* =====================================================
+   RESPONSIVE DESIGN
+===================================================== */
+
+/* -------------------- TABLET -------------------- */
+
+@media (max-width: 1100px) {
+
+  .header {
+    padding: 0 3%;
+  }
+
+  .logo {
+    font-size: 33px;
+  }
+
+  .nav {
+    gap: 16px;
+  }
+
+  .nav a {
+    font-size: 9px;
+  }
+
+  .header-actions {
+    gap: 15px;
+  }
+
+  .search {
+    width: 150px;
+  }
+
+  .category-tile {
+    height: 310px;
+  }
+
+  .trending-card {
+    flex-basis: 280px;
+    width: 280px;
+  }
+
+  .trending-card .product-image {
+    height: 300px;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* -------------------- SMALL TABLET -------------------- */
+
+@media (max-width: 800px) {
+
+  .header {
+    height: 72px;
+  }
+
+  .header-shop-link {
+    display: none;
+  }
+
+  .nav {
+    gap: 12px;
+  }
+
+  .search {
+    width: 130px;
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .category-tile {
+    height: 300px;
+  }
+
+  .category-tile:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .campaign {
+    grid-template-columns: 1fr;
+  }
+
+  .campaign-art {
+    min-height: 300px;
+  }
+
+  .campaign-copy {
+    padding: 45px 6%;
+  }
+
+  .product-detail {
+    gap: 4%;
+  }
+}
+
+
+/* -------------------- MOBILE -------------------- */
+
+@media (max-width: 650px) {
+
+  /* Announcement */
+
+  .ticker {
+    height: 30px;
+  }
+
+  .ticker-group span {
+    padding: 0 25px;
+    font-size: 8px;
+  }
+
+  /* Header */
+
+  .header {
+    height: 68px;
+    padding: 0 5%;
+  }
+
+  .logo {
+    font-size: 32px;
+  }
+
+  .mobile-toggle {
+    display: block;
+    cursor: pointer;
+    padding: 5px;
+  }
+
+  .nav {
+    display: none;
+
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+
+    padding: 25px 6%;
+
+    background: #080808;
+    border-bottom: 1px solid #333;
+
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .nav.open {
+    display: flex;
+  }
+
+  .nav a {
+    font-size: 12px;
+  }
+
+  .header-actions {
+    gap: 15px;
+  }
+
+  .search {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: none;
+  }
+
+  .search input,
+  .search-shortcut {
+    display: none;
+  }
+
+  /* General sections */
+
+  .section {
+    padding: 55px 5%;
+  }
+
+  .section-heading {
+    margin-bottom: 25px;
+  }
+
+  .section-heading h2 {
+    font-size: clamp(42px, 12vw, 58px);
+  }
+
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  /* Categories */
+
+  .category-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .category-tile,
+  .category-tile:last-child {
+    grid-column: auto;
+    height: 280px;
+  }
+
+  .category-tile h3 {
+    font-size: 54px;
+  }
+
+  /* Brand marquee */
+
+  .brand-marquee {
+    padding: 28px 0 32px;
+  }
+
+  .brand-marquee-heading {
+    padding: 0 5%;
+    margin-bottom: 20px;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .brand-marquee-item {
+    padding: 0 20px;
+    gap: 20px;
+    font-size: 30px;
+  }
+
+  /* Trending */
+
+  .trending-section {
+    padding-top: 55px;
+    padding-bottom: 55px;
+  }
+
+  .trending-section .section-heading h2 {
+    font-size: 48px;
+  }
+
+  .trending-track {
+    gap: 15px;
+  }
+
+  .trending-card {
+    flex-basis: 245px;
+    width: 245px;
+  }
+
+  .trending-card .product-image {
+    height: 260px;
+  }
+
+  .slider-controls button {
+    width: 34px;
+    height: 34px;
+  }
+
+  /* Products */
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .product-image {
+    height: 175px;
+  }
+
+  .product-info {
+    align-items: flex-start;
+  }
+
+  .product-info h3 {
+    font-size: 11px;
+  }
+
+  /* Campaign */
+
+  .campaign-art {
+    min-height: 260px;
+  }
+
+  .campaign-copy {
+    padding: 40px 6%;
+  }
+
+  .campaign-copy h2 {
+    font-size: 48px;
+  }
+
+  /* Newsletter */
+
+  .newsletter {
+    padding: 60px 18px;
+  }
+
+  .newsletter h2 {
+    font-size: 52px;
+  }
+
+  .newsletter form {
+    width: 100%;
+  }
+
+  .newsletter input {
+    padding: 13px 10px;
+    font-size: 11px;
+  }
+
+  .newsletter button {
+    padding: 0 13px;
+    font-size: 9px;
+  }
+
+  /* Footer */
+
+  .footer {
+    padding: 30px 5% 18px;
+  }
+
+  .footer-top,
+  .footer-bottom {
+    align-items: flex-start;
+    gap: 18px;
+    flex-direction: column;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  /* Product details */
+
+  .product-detail {
+    grid-template-columns: 1fr;
+    padding: 35px 5%;
+    gap: 30px;
+  }
+
+  .product-detail > img {
+    max-height: 380px;
+  }
+
+  .product-detail h1 {
+    font-size: 54px;
+  }
+
+  /* Shop and bag */
+
+  .inner-page {
+    padding: 45px 5%;
+  }
+
+  .inner-page h1 {
+    font-size: 65px;
+  }
+
+  .bag-row {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .bag-row img {
+    width: 75px;
+    height: 75px;
+  }
+}
+
+
+/* -------------------- SMALL PHONES -------------------- */
+
+@media (max-width: 380px) {
+
+  .logo {
+    font-size: 28px;
+  }
+
+  .header-actions {
+    gap: 10px;
+  }
+
+  .category-tile {
+    height: 240px;
+  }
+
+  .category-tile h3 {
+    font-size: 45px;
+  }
+
+  .trending-card {
+    flex-basis: 220px;
+    width: 220px;
+  }
+
+  .trending-card .product-image {
+    height: 230px;
+  }
+
+  .product-image {
+    height: 150px;
+  }
+
+  .newsletter h2 {
+    font-size: 44px;
+  }
+}
+
+
+/* -------------------- ACCESSIBILITY -------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* CROP EMBEDDED TEXT AT BOTTOM OF CATEGORY IMAGES */
+
+.category-tile {
+    background-size: 115% auto !important;
+    background-position: center top !important;
+}
+/* ==========================================
+   SHOP4MART — FINAL HOMEPAGE ART DIRECTION
+========================================== */
+
+/* INFINITE ANNOUNCEMENT BAR */
+
+.ticker {
+    height: 34px;
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    background: #f2f2f2;
+    color: #080808;
+}
+
+.ticker-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+    animation: announcementScroll 30s linear infinite;
+}
+
+.ticker-group {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+}
+
+.ticker-group span {
+    flex: 0 0 auto;
+    padding: 0 38px;
+    line-height: 34px;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.7px;
+}
+
+.ticker:hover .ticker-track {
+    animation-play-state: paused;
+}
+
+@keyframes announcementScroll {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-33.333333%);
+    }
+}
+
+/* NAVIGATION */
+
+.header {
+    height: 78px;
+    padding: 0 5%;
+    background: rgba(5,5,5,.97);
+    border-bottom: 1px solid #292929;
+}
+
+.logo {
+    font-size: 37px;
+    letter-spacing: -2px;
+}
+
+.nav {
+    gap: clamp(15px, 2.2vw, 34px);
+}
+
+.nav a {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.header-actions {
+    gap: 20px;
+}
+
+/* MOBILE MENU POSITION */
+
+.mobile-toggle {
+    display: none;
+}
+
+@media (max-width: 650px) {
+
+    .header {
+        height: 68px;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .logo {
+        font-size: 32px;
+        margin-right: auto;
+    }
+
+    .mobile-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        order: 3;
+        margin-left: 15px;
+        padding: 8px 0 8px 8px;
+        background: transparent;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+
+    .header-actions {
+        order: 2;
+        margin-left: auto;
+        gap: 15px;
+    }
+
+    .nav {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        padding: 25px 6%;
+        background: #080808;
+        border-bottom: 1px solid #333;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .nav.open {
+        display: flex;
+    }
+
+    .nav a {
+        font-size: 12px;
+    }
+
+    .header-shop-link {
+        display: none;
+    }
+
+    .search {
+        width: 30px;
+        border: none;
+        padding: 0;
+    }
+
+    .search input {
+        display: none;
+    }
+}
+
+/* CATEGORY SECTION */
+
+.categories {
+    padding-top: 85px;
+    padding-bottom: 85px;
+}
+
+.categories .section-heading {
+    margin-bottom: 35px;
+}
+
+.categories .section-heading h2 {
+    font-size: clamp(48px, 6vw, 82px);
+    letter-spacing: -2px;
+}
+
+.category-grid {
+    gap: 18px;
+}
+
+.category-tile {
+    height: 360px;
+    border: 1px solid #333;
+    background-size: cover !important;
+    background-position: center top !important;
+    filter: grayscale(100%);
+    transition:
+        transform .45s ease,
+        border-color .3s ease,
+        filter .3s ease;
+}
+
+.category-tile:hover {
+    transform: translateY(-7px);
+    border-color: #eee;
+}
+
+.category-tile h3 {
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: clamp(42px, 5vw, 66px);
+    letter-spacing: -1px;
+    -webkit-box-reflect: none !important;
+}
+
+.category-tile h3::after {
+    content: none !important;
+}
+
+/* BRAND SECTION */
+
+.brand-marquee {
+    padding: 36px 0 40px;
+    background: #050505;
+    border-top: 1px solid #292929;
+    border-bottom: 1px solid #292929;
+}
+
+.brand-marquee-item {
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: clamp(30px, 3.5vw, 48px);
+    letter-spacing: -1px;
+}
+
+/* TRENDING */
+
+.trending-section {
+    padding-top: 90px;
+    padding-bottom: 90px;
+}
+
+.trending-card {
+    flex: 0 0 310px;
+    width: 310px;
+}
+
+.trending-card .product-image {
+    height: 340px;
+    border: 1px solid #292929;
+}
+
+.trending-card .product-info {
+    padding: 17px 4px;
+    border-bottom: 1px solid #292929;
+}
+
+/* CAMPAIGN */
+
+.campaign {
+    border-top: 1px solid #292929;
+    border-bottom: 1px solid #292929;
+}
+
+.campaign-art {
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,.1),
+            rgba(0,0,0,.45)
+        ),
+        url("/manga-hero.png");
+    background-size: cover;
+    background-position: center;
+    filter: grayscale(1);
+}
+
+/* NEWSLETTER */
+
+.newsletter {
+    padding: 90px 20px;
+    background:
+        radial-gradient(
+            ellipse at center,
+            #171717 0%,
+            #080808 68%
+        );
+    border-bottom: 1px solid #292929;
+}
+
+/* GENERAL INTERACTIONS */
+
+.button,
+.header-shop-link,
+.hero-button,
+.slider-controls button {
+    transition: all .3s ease;
+}
+
+.product-card {
+    transition: transform .35s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+    .category-tile {
+        height: 300px;
+    }
+
+    .trending-card {
+        flex-basis: 280px;
+        width: 280px;
+    }
+
+    .trending-card .product-image {
+        height: 300px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .category-tile {
+        height: 280px;
+    }
+
+    .trending-section {
+        padding-top: 55px;
+        padding-bottom: 55px;
+    }
+
+    .trending-card {
+        flex-basis: 245px;
+        width: 245px;
+    }
+
+    .trending-card .product-image {
+        height: 260px;
+    }
+
+    .brand-marquee-item {
+        padding: 0 20px;
+    }
+
+    .campaign-art {
+        min-height: 260px;
+    }
+}
+.campaign-art {
+  background-image:
+    linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.5),
+      transparent 65%
+    ),
+    url("/quality-manga.png") !important;
+
+  background-position: center !important;
+  background-size: cover !important;
+  filter: grayscale(1);
+}

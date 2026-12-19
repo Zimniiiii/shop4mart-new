@@ -1,0 +1,265 @@
+.manga-hero {
+  position: relative;
+  min-height: 680px;
+  padding: 28px 7%;
+  overflow: hidden;
+  background: #090909;
+  color: #f5f5f5;
+  isolation: isolate;
+  border-bottom: 1px solid #292929;
+}
+
+/* Manga-inspired background texture */
+.manga-hero-texture {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.2;
+  background:
+    radial-gradient(circle, #777 1px, transparent 1.5px),
+    repeating-linear-gradient(
+      125deg,
+      transparent 0px,
+      transparent 65px,
+      #333 66px,
+      transparent 68px
+    );
+  background-size: 7px 7px, 100% 100%;
+  mask-image: linear-gradient(to right, black, transparent 85%);
+}
+
+.manga-hero-top,
+.manga-hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #888;
+}
+
+.manga-hero-top {
+  padding-bottom: 18px;
+  border-bottom: 1px solid #333;
+}
+
+.manga-hero-content {
+  min-height: 550px;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  gap: 35px;
+}
+
+.manga-hero-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.manga-eyebrow {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: #aaa;
+  margin-bottom: 22px;
+}
+
+.manga-hero-copy h1 {
+  font-size: clamp(42px, 5.5vw, 78px);
+  line-height: 0.98;
+  letter-spacing: -4px;
+  font-weight: 900;
+  margin: 0;
+}
+
+.manga-hero-copy h1 span {
+  color: transparent;
+  -webkit-text-stroke: 1px #f5f5f5;
+}
+
+.manga-description {
+  max-width: 360px;
+  color: #999;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 25px 0;
+}
+
+.manga-shop-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 15px 20px;
+  border: 1px solid #eee;
+  color: #fff;
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  transition: 0.3s ease;
+}
+
+.manga-shop-button:hover {
+  background: #fff;
+  color: #090909;
+}
+
+.manga-product-stage {
+  position: relative;
+  min-width: 0;
+}
+
+.manga-product-index {
+  position: absolute;
+  top: -25px;
+  right: 5px;
+  z-index: 3;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.manga-product-index span {
+  color: #666;
+}
+
+.manga-product-slide {
+  width: 100%;
+}
+
+.manga-product-slide > a {
+  display: block;
+  height: 390px;
+  background:
+    radial-gradient(ellipse at center, #292929 0%, #111 55%, #090909 75%);
+  border: 1px solid #292929;
+  overflow: hidden;
+}
+
+.manga-product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 25px;
+  transition: transform 0.5s ease;
+}
+
+.manga-product-slide > a:hover .manga-product-image {
+  transform: scale(1.06) rotate(-3deg);
+}
+
+.manga-product-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 17px 2px;
+  border-bottom: 1px solid #333;
+}
+
+.manga-product-info span {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #888;
+}
+
+.manga-product-info h2 {
+  font-size: 17px;
+  margin: 7px 0;
+}
+
+.manga-product-info p {
+  font-size: 13px;
+  color: #aaa;
+  margin: 0;
+}
+
+.manga-product-link {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #555;
+  border-radius: 50%;
+  color: white;
+}
+
+.manga-slider-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  margin-top: 22px;
+}
+
+.manga-slider-controls > button {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 1px solid #444;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.manga-slider-controls > button:hover {
+  background: white;
+  color: black;
+}
+
+.manga-slider-dots {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.manga-slider-dots button {
+  width: 7px;
+  height: 7px;
+  border: none;
+  border-radius: 50%;
+  background: #555;
+  cursor: pointer;
+  padding: 0;
+}
+
+.manga-slider-dots button.active {
+  width: 23px;
+  border-radius: 5px;
+  background: white;
+}
+
+.manga-hero-bottom {
+  padding-top: 15px;
+  border-top: 1px solid #333;
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+  .manga-hero {
+    padding: 22px 5%;
+  }
+
+  .manga-hero-top,
+  .manga-hero-bottom {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .manga-hero-content {
+    grid-template-columns: 1fr;
+    gap: 55px;
+    padding: 55px 0 35px;
+  }
+
+  .manga-hero-copy h1 {
+    font-size: clamp(43px, 12vw, 65px);
+    letter-spacing: -2px;
+  }
+
+  .manga-product-slide > a {
+    height: 300px;
+  }
+
+  .manga-product-image {
+    padding: 15px;
+  }
+}

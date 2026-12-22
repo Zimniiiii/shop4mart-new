@@ -1,0 +1,115 @@
+/* =====================================================
+   fixes.css — paste at the END of styles.css, or import
+   it after styles.css in main.jsx.
+   Then you can delete the duplicate / dead rules listed
+   in APP_CHANGES.md (section 9).
+===================================================== */
+
+/* Show products in full colour (phones have no hover) */
+.product-image img,
+.bag-row img,
+.product-detail > img {
+  filter: none;
+}
+
+/* The card arrow is now a link, so style it like the old button */
+a.round-arrow {
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+/* Readable text sizes (was 7-10px) */
+.eyebrow,
+.section-index,
+.brand-marquee-heading,
+.hero-edition,
+.hero-topline,
+.hero-bottomline,
+.footer-top p,
+.footer-bottom {
+  font-size: 11px;
+}
+
+.ticker-group span,
+.nav a,
+.header-shop-link,
+.category-kicker,
+.category-tile div span {
+  font-size: 11px;
+}
+
+.product-tag {
+  font-size: 10px;
+}
+
+.product-info p {
+  color: #bbb;
+  font-size: 13px;
+}
+
+.product-info h3 {
+  font-size: 14px;
+}
+
+.hero-description,
+.campaign-copy > p:not(.eyebrow) {
+  color: #bbb;
+}
+
+@media (max-width: 650px) {
+  .hero-topline,
+  .hero-bottomline,
+  .hero-edition,
+  .brand-marquee-heading,
+  .ticker-group span {
+    font-size: 10px;
+  }
+
+  .product-info h3 {
+    font-size: 12px;
+  }
+}
+
+/* Bag summary */
+.bag-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.bag-summary strong {
+  font-size: 20px;
+}
+
+.bag-row span {
+  min-width: 18px;
+  text-align: center;
+}
+
+/* Out-of-stock choices */
+.choice-row button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+/* Visible keyboard focus */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Pause the hero phrase swap and the marquees for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track,
+  .brand-marquee-track {
+    animation: none;
+  }
+}
